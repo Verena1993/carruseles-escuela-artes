@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Carruseles - Escuela de Artes, Idiomas y Oficios de Humberto 1°</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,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">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@400;600;700&display=swap');
+        body { font-family: 'Poppins', sans-serif; background-color: #f0f4f8; }
+        .font-brand { font-family: 'Montserrat', sans-serif; }
+        .aspect-3-4 { aspect-ratio: 3 / 4; }
+        
+        /* Replicación exacta de textura de papel rasgado original */
+        .exact-torn-paper {
+            background-color: #ffffff;
+            position: relative;
+        }
+        .exact-torn-paper::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: 0;
+            right: 0;
+            height: 15px;
+            background-image: radial-gradient(circle at 10px -5px, transparent 12px, #ffffff 13px);
+            background-size: 25px 15px;
+        }
+
+        /* Pinceladas exactas formato original */
+        .exact-brushstroke {
+            background: linear-gradient(135deg, transparent 50%, #008F85 50%), linear-gradient(225deg, transparent 40%, #E26334 40%);
+            mask-image: radial-gradient(circle, black 80%, transparent 100%);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 8px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #e2e8f0; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen text-slate-800">
+
+    <div id="app" class="flex flex-col lg:flex-row min-h-screen">
+        
+        <!-- Sidebar Izquierdo: Gestión de Slides -->
+        <aside class="w-full lg:w-80 bg-white border-r border-slate-200 p-6 flex flex-col z-20 shadow-lg">
+            <div class="mb-6">
+                <h1 class="text-xl font-bold text-slate-900 font-brand flex items-center gap-2">
+                    <span class="w-3 h-3 bg-teal-600 rounded-full inline-block"></span>
+                    Generador de Carruseles IG
+                </h1>
+                <p class="text-xs text-slate-500 mt-1 font-semibold">Escuela de Artes, Idiomas y Oficios • Humberto 1°</p>
+                <div class="flex gap-2 mt-3">
+                    <span class="px-2 py-0.5 bg-teal-100 text-teal-800 text-xs font-bold rounded">1080×1440 px</span>
+                    <span class="px-2 py-0.5 bg-orange-100 text-orange-800 text-xs font-bold rounded">Sin límite de slides</span>
+                </div>
+            </div>
+
+            <div class="flex gap-3 mb-6">
+                <button onclick="triggerBatchUpload()" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    Cargar Fotos en Lote
+                </button>
+                <button onclick="setViewMode(currentViewMode === 'grid' ? 'continuous' : 'grid')" id="viewModeBtn" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2.5 rounded-xl text-xs font-bold transition-all border border-slate-200">
+                    Vista: Individual
+                </button>
+            </div>
+
+            <div class="space-y-3 mb-6">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold text-slate-700 font-brand flex items-center gap-2">
+                        <span>SLIDES (<span id="slideCount">5</span>)</span>
+                    </h2>
+                    <span id="batchStatusIndicator" class="hidden px-2 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded animate-pulse">Lote Asignado</span>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="addSlide()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Agregar Slide
+                    </button>
+                    <button onclick="resetToDefaults()" title="Reiniciar a 1 Portada + 4 Interiores" class="bg-slate-100 hover:bg-red-50 text-slate-600 hover:text-red-600 p-2 rounded-lg text-xs font-bold transition-all border border-slate-200 flex items-center gap-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        Base 5
+                    </button>
+                </div>
+                <button onclick="forceReorderRonda()" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition-all shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Ordenar Ronda 1-2-3-4
+                </button>
+            </div>
+
+            <div id="slideList" class="flex-1 overflow-y-auto pr-1 space-y-3 custom-scrollbar"></div>
+        </aside>
+
+        <!-- Área Central: Lienzo de Edición -->
+        <main class="flex-1 flex flex-col items-center justify-start p-4 lg:p-10 bg-slate-100 overflow-y-auto relative min-h-[600px]">
+            <div class="w-full max-w-[540px] flex items-center justify-between mb-4 bg-white px-4 py-3 rounded-2xl shadow-sm border border-slate-200">
+                <span id="editingBadge" class="px-3 py-1 bg-teal-50 text-teal-700 text-xs font-bold rounded-full border border-teal-200">Editando Slide 1 de 5</span>
+            </div>
+
+            <div id="canvasStage" class="w-full max-w-[540px] aspect-3-4 bg-white rounded-3xl shadow-xl overflow-hidden relative border-8 border-white transition-all transform scale-90 sm:scale-100 origin-top select-none">
+                <div id="slideContent" class="w-full h-full relative overflow-hidden"></div>
+            </div>
+
+            <div id="photoControls" class="w-full max-w-[540px] mt-4 flex items-center justify-between gap-3 bg-white px-5 py-3 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex items-center gap-2 text-xs text-slate-600">
+                    <span class="inline-block w-2.5 h-2.5 bg-teal-500 rounded-full"></span>
+                    <span id="photoStatusText">Clic en un hueco para subir foto</span>
+                </div>
+            </div>
+        </main>
+
+        <!-- Sidebar Derecho: Panel de Personalización -->
+        <aside class="w-full lg:w-96 bg-white border-l border-slate-200 p-6 flex flex-col z-20 shadow-lg">
+            <div class="flex border-b border-slate-200 mb-6">
+                <button onclick="switchTab('design')" id="tab-design" class="flex-1 pb-3 text-center text-xs font-bold text-teal-600 border-b-2 border-teal-600 transition-all">1. Diseño y Fotos</button>
+                <button onclick="switchTab('logos')" id="tab-logos" class="flex-1 pb-3 text-center text-xs font-bold text-slate-400 hover:text-slate-700 border-b-2 border-transparent transition-all">2. Logos y Luciérnaga</button>
+                <button onclick="switchTab('pngs')" id="tab-pngs" class="flex-1 pb-3 text-center text-xs font-bold text-slate-400 hover:text-slate-700 border-b-2 border-transparent transition-all">3. Mis PNGs</button>
+            </div>
+
+            <!-- CONTENIDO TAB 1 -->
+            <div id="panel-design" class="flex-1 flex flex-col">
+                <div class="mb-5">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Plantilla de esta Slide (1080×1440)</h3>
+                    <div id="templateSection"></div>
+                </div>
+                <div id="photoUploadSection" class="flex-1 overflow-y-auto pr-1 space-y-4 custom-scrollbar border-t border-slate-100 pt-5">
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Fotos de esta Slide</h3>
+                    <div id="slidePhotoSlots" class="space-y-4"></div>
+                </div>
+                <div class="pt-4 border-t border-slate-100 mt-4 space-y-2">
+                    <button onclick="exportCurrentSlide()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md">Descargar Slide Actual (.png)</button>
+                    <button onclick="exportAllSlidesAsZip()" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all shadow-md">Descargar TODO (.ZIP)</button>
+                </div>
+            </div>
+
+            <!-- CONTENIDO TAB 2 -->
+            <div id="panel-logos" class="flex-1 flex flex-col hidden space-y-6">
+                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex items-center justify-between">
+                    <div>
+                        <h4 class="text-xs font-bold text-slate-800 flex items-center gap-2 font-brand"><span class="w-2.5 h-2.5 rounded-full bg-pink-500"></span> Logo Circular Luciérnaga</h4>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="toggleLuciernaga" onchange="toggleLuciernaga(this.checked)" class="sr-only peer">
+                        <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-checked:bg-teal-600"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- CONTENIDO TAB 3 -->
+            <div id="panel-pngs" class="flex-1 flex flex-col hidden space-y-4 overflow-y-auto pr-1 custom-scrollbar">
+                <div class="border-b pb-3"><h4 class="text-xs font-bold text-slate-800 font-brand">Tus Archivos Oficiales (.PNG)</h4></div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        const DISCIPLINAS = ["Taller Luciérnaga", "Agrupación Coral \"Cantares\"", "Taller de Huerta", "Bocaditos Navideños", "Taller de Inglés", "Taller de Italiano", "Taller de Folclore", "Taller de Competencias Digitales", "Taller de Tejido", "Taller de Cocineritos", "Lengua de Señas Argentina (LSA)"];
+        let slides = [], activeSlideIndex = 0, currentViewMode = 'grid', logoStyle = 'light', showLuciernaga = false;
+        let batchPhotoStock = [], batchAssignmentOrder = { PORTADA: 0, INTERIOR: 0 }, hasUsedBatchMode = false;
+        let customPngs = { escuelaWhite: null, comunaDark: null, comunaWhite: null, luciernaga: null, papelRasgado: null, pincelada: null };
+
+        // Trazados SVG Exactos requeridos
+        const SVG_LOGOS = {
+            escuelaWhite: `data:image/svg+xml;utf8,<svg viewBox="0 0 1000 300" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M50 250 L180 50 L310 250 Z" fill="%23FFD966"/><path d="M150 270 L280 70 L410 270 Z" fill="%23008F85"/><circle cx="430" cy="180" r="100" fill="%23E26334"/><path d="M580 80 H620 V220 H580 Z" fill="%23FFFFFF"/><path d="M640 80 H680 V160 H655 V220 H640 Z" fill="%23FFFFFF"/><path d="M700 80 H740 V220 H700 Z" fill="%23FFFFFF"/></svg>`,
+            comunaDark: `data:image/svg+xml;utf8,<svg viewBox="0 0 900 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 H200 L230 150 H0 Z" fill="%231E1E1E"/><path d="M50 30 V120 H75 V85 H105 V120 H130 V30 H105 V65 H75 V30 Z" fill="%23FFFFFF"/><path d="M135 30 H150 V120 H135 Z" fill="%23FFFFFF"/><text x="260" y="60" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="%231E1E1E">COMUNA DE</text><text x="260" y="115" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="%231E1E1E">HUMBERTO I°</text></svg>`,
+            comunaWhite: `data:image/svg+xml;utf8,<svg viewBox="0 0 900 150" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><path d="M0 0 H200 L230 150 H0 Z" fill="%23FFFFFF"/><path d="M50 30 V120 H75 V85 H105 V120 H130 V30 H105 V65 H75 V30 Z" fill="%23000000"/><path d="M135 30 H150 V120 H135 Z" fill="%23000000"/><text x="260" y="60" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="%23FFFFFF">COMUNA DE</text><text x="260" y="115" font-family="Arial, sans-serif" font-size="52" font-weight="bold" fill="%23FFFFFF">HUMBERTO I°</text></svg>`,
+            luciernaga: `data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="48" fill="%23EC297B"/><path d="M30 65 Q 50 100, 70 65 L 50 45 Z" fill="%23FFC107"/><ellipse cx="40" cy="45" rx="15" ry="25" transform="rotate(-30 40 45)" fill="%234FC3F7"/><ellipse cx="60" cy="45" rx="15" ry="25" transform="rotate(30 60 45)" fill="%2329B6F6"/><circle cx="50" cy="35" r="12" fill="%2337474F"/></svg>`
+        };
+
+        // Restauración diseño vectorial original "Tu próximo nivel"
+        const FONTS_SVG = {
+            tuProximoNivel: `<svg viewBox="0 0 500 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><text x="10" y="60" font-family="'Comic Sans MS', cursive" font-size="55" font-weight="bold" fill="%23FFFFFF">Tu</text><text x="10" y="120" font-family="'Comic Sans MS', cursive" font-size="55" font-weight="bold" fill="%23FFFFFF">próximo</text><text x="10" y="175" font-family="'Comic Sans MS', cursive" font-size="55" font-weight="bold" fill="%23FFFFFF">nivel</text></svg>`
+        };
+
+        window.onload = () => { resetToDefaults(); };
+
+        function resetToDefaults() {
+            hasUsedBatchMode = false; batchPhotoStock = [];
+            slides = [
+                { id: 1, type: 'portada', template: 'blanca', title: 'Taller Luciérnaga', photos: new Array(6).fill(null) },
+                { id: 2, type: 'interior', template: 'papel', photos: new Array(2).fill(null) },
+                { id: 3, type: 'interior', template: 'encabezado', photos: new Array(2).fill(null) },
+                { id: 4, type: 'interior', template: 'marco', photos: new Array(2).fill(null) },
+                { id: 5, type: 'interior', template: 'pincelada', photos: new Array(2).fill(null) }
+            ];
+            activeSlideIndex = 0; renderAll();
+        }
+
+        function triggerBatchUpload() {
+            const input = document.createElement('input'); input.type = 'file'; input.multiple = true; input.accept = 'image/*';
+            input.onchange = (e) => {
+                const files = Array.from(e.target.files);
+                if (files.length === 0) return;
+                Promise.all(files.map(f => new Promise(r => { const reader = new FileReader(); reader.onload = (ev) => r(ev.target.result); reader.readAsDataURL(f); }))).then(dataUrls => {
+                    hasUsedBatchMode = true; batchPhotoStock = [...dataUrls];
+                    batchAssignmentOrder = { PORTADA: 0, INTERIOR: 0 };
+                    document.getElementById('batchStatusIndicator').classList.remove('hidden');
+                    assignBatchPhotos();
+                });
+            };
+            input.click();
+        }
+
+        function assignBatchPhotos() {
+            if (batchPhotoStock.length === 0) return;
+            const portada = slides.find(s => s.type === 'portada');
+            if (portada) {
+                for (let i = 0; i < 6; i++) {
+                    portada.photos[i] = batchPhotoStock[batchAssignmentOrder.PORTADA % batchPhotoStock.length];
+                    batchAssignmentOrder.PORTADA++;
+                }
+            }
+            slides.filter(s => s.type === 'interior').forEach(slide => {
+                for (let i = 0; i < slide.photos.length; i++) {
+                    slide.photos[i] = batchPhotoStock[batchAssignmentOrder.INTERIOR % batchPhotoStock.length];
+                    batchAssignmentOrder.INTERIOR++;
+                }
+            });
+            renderAll();
+        }
+
+        function renderAll() { renderSlideList(); renderActiveSlideEdits(); document.getElementById('slideCount').innerText = slides.length; }
+
+        function renderSlideList() {
+            const list = document.getElementById('slideList'); list.innerHTML = '';
+            slides.forEach((slide, index) => {
+                const item = document.createElement('div');
+                item.className = `p-3 rounded-2xl border-2 cursor-pointer transition-all ${index === activeSlideIndex ? 'border-teal-600 bg-teal-50/20' : 'border-slate-200 bg-white'}`;
+                item.onclick = () => { activeSlideIndex = index; renderAll(); };
+                item.innerHTML = `<div class="flex justify-between mb-2"><span class="text-xs font-bold">Slide ${index + 1}</span></div><div class="w-full aspect-3-4 bg-slate-100 rounded-xl overflow-hidden relative flex items-center justify-center p-1">${slide.photos[0] ? `<img src="${slide.photos[0]}" class="w-full h-full object-cover">` : '<span class="text-[10px]">Vacío</span>'}</div>`;
+                list.appendChild(item);
+            });
+        }
+
+        function renderActiveSlideEdits() {
+            const slide = slides[activeSlideIndex];
+            const content = document.getElementById('slideContent');
+            document.getElementById('editingBadge').innerText = `Editando Slide ${activeSlideIndex + 1} de ${slides.length}`;
+            
+            if (slide.type === 'portada') {
+                content.innerHTML = `
+                    <div class="w-full h-full bg-white flex flex-col">
+                        <div class="flex-1 grid grid-cols-3 grid-rows-3 gap-2 p-4">
+                            ${slide.photos.map((p, i) => `<div onclick="triggerPhoto(${i})" class="rounded-xl overflow-hidden bg-slate-200 relative border-2 border-white">${p ? `<img src="${p}" class="w-full h-full object-cover">` : ''}</div>`).join('')}
+                        </div>
+                        <div class="h-40 px-6 pb-4 flex flex-col justify-end">
+                            <div class="flex justify-between items-center">
+                                <div class="w-2/3"><input type="text" value="${slide.title}" oninput="slides[${activeSlideIndex}].title = this.value" class="w-full bg-transparent text-xl font-bold text-slate-900 border-b-2 border-amber-400 focus:outline-none"></div>
+                                <div class="w-1/3 h-16 bg-teal-600 rounded-xl p-1 flex items-center justify-center">${FONTS_SVG.tuProximoNivel}</div>
+                            </div>
+                            <div class="mt-4 flex justify-between items-center border-t pt-2">
+                                <img src="${SVG_LOGOS.escuelaWhite}" class="h-6 w-auto object-contain">
+                                ${showLuciernaga ? `<img src="${SVG_LOGOS.luciernaga}" class="h-8 w-auto">` : ''}
+                                <img src="${SVG_LOGOS.comunaDark}" class="h-6 w-auto object-contain">
+                            </div>
+                        </div>
+                    </div>
+                `;
+                document.getElementById('templateSection').innerHTML = `<select onchange="slides[${activeSlideIndex}].title = this.value; renderAll();" class="w-full p-2 border rounded-xl text-xs">${DISCIPLINAS.map(d => `<option value="${d}" ${slide.title === d ? 'selected' : ''}>${d}</option>`).join('')}</select>`;
+            } else {
+                let layoutHtml = '';
+                const has2 = slide.photos.length === 2;
+                const photoSlotsHtml = has2 ? 
+                    `<div onclick="triggerPhoto(0)" class="h-1/2 w-full relative bg-slate-200">${slide.photos[0] ? `<img src="${slide.photos[0]}" class="w-full h-full object-cover">`: ''}</div><div onclick="triggerPhoto(1)" class="h-1/2 w-full relative bg-slate-300">${slide.photos[1] ? `<img src="${slide.photos[1]}" class="w-full h-full object-cover">`: ''}</div>` :
+                    `<div onclick="triggerPhoto(0)" class="h-full w-full relative bg-slate-200">${slide.photos[0] ? `<img src="${slide.photos[0]}" class="w-full h-full object-cover">`: ''}</div>`;
+
+                if (slide.template === 'papel') {
+                    layoutHtml = `<div class="h-full w-full exact-torn-paper flex flex-col"><div class="flex-1 w-full flex flex-col">${photoSlotsHtml}</div><div class="h-16 flex justify-between items-center px-6 border-t"><img src="${SVG_LOGOS.escuelaWhite}" class="h-6 object-contain"><img src="${SVG_LOGOS.comunaDark}" class="h-6 object-contain"></div></div>`;
+                } else if (slide.template === 'pincelada') {
+                    layoutHtml = `<div class="h-full w-full relative flex flex-col"><div class="absolute top-0 right-0 w-64 h-24 exact-brushstroke pointer-events-none z-10"></div><div class="flex-1 w-full flex flex-col">${photoSlotsHtml}</div><div class="h-16 flex justify-between items-center px-6 border-t"><img src="${SVG_LOGOS.escuelaWhite}" class="h-6 object-contain"><img src="${SVG_LOGOS.comunaDark}" class="h-6 object-contain"></div></div>`;
+                } else {
+                    layoutHtml = `<div class="h-full w-full flex flex-col"><div class="flex-1 w-full flex flex-col">${photoSlotsHtml}</div><div class="h-16 flex justify-between items-center px-6 border-t"><img src="${SVG_LOGOS.escuelaWhite}" class="h-6 object-contain"><img src="${SVG_LOGOS.comunaDark}" class="h-6 object-contain"></div></div>`;
+                }
+
+                content.innerHTML = layoutHtml;
+                document.getElementById('templateSection').innerHTML = `<div class="grid grid-cols-2 gap-2"><button onclick="setInterior('${activeSlideIndex}', 'papel')" class="p-2 border rounded text-xs">Papel</button><button onclick="setInterior('${activeSlideIndex}', 'pincelada')" class="p-2 border rounded text-xs">Pincelada</button></div>`;
+            }
+
+            const slots = document.getElementById('slidePhotoSlots'); slots.innerHTML = '';
+            slide.photos.forEach((p, i) => {
+                slots.innerHTML += `<div class="p-2 border rounded flex justify-between items-center text-xs"><span>Foto ${i+1}</span><button onclick="triggerPhoto(${i})" class="px-2 py-1 bg-teal-600 text-white rounded">Subir</button></div>`;
+            });
+        }
+
+        function triggerPhoto(idx) {
+            const input = document.createElement('input'); input.type = 'file'; input.accept = 'image/*';
+            input.onchange = (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const r = new FileReader(); r.onload = (ev) => { slides[activeSlideIndex].photos[idx] = ev.target.result; renderAll(); };
+                    r.readAsDataURL(file);
+                }
+            };
+            input.click();
+        }
+
+        function setInterior(slideIdx, tmpl) { slides[slideIdx].template = tmpl; renderAll(); }
+        function toggleLuciernaga(val) { showLuciernaga = val; renderAll(); }
+        function switchTab(tabName) {
+            ['design', 'logos', 'pngs'].forEach(t => {
+                document.getElementById('tab-' + t).className = t === tabName ? "flex-1 pb-3 text-center text-xs font-bold text-teal-600 border-b-2 border-teal-600 transition-all" : "flex-1 pb-3 text-center text-xs font-bold text-slate-400 hover:text-slate-700 border-b-2 border-transparent transition-all";
+                document.getElementById('panel-' + t).classList.toggle('hidden', t !== tabName);
+            });
+        }
+        function addSlide() {
+            slides.push({ id: Date.now(), type: 'interior', template: 'papel', photos: new Array(2).fill(null) });
+            activeSlideIndex = slides.length - 1;
+            if (hasUsedBatchMode && batchPhotoStock.length > 0) assignBatchPhotos(); else renderAll();
+        }
+        function forceReorderRonda() {
+            const templates = ['papel', 'encabezado', 'marco', 'pincelada'];
+            let c = 0;
+            slides.forEach(s => { if (s.type !== 'portada') { s.template = templates[c % 4]; c++; } });
+            renderAll();
+        }
+        async function exportCurrentSlide() {
+            const canvas = await html2canvas(document.getElementById('canvasStage'), { scale: 2, useCORS: true, allowTaint: true });
+            const link = document.createElement('a');
+            link.download = `Slide_${activeSlideIndex + 1}_Carrusel.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+        async function exportAllSlidesAsZip() {
+            const zip = new JSZip();
+            const orig = activeSlideIndex;
+            for (let i = 0; i < slides.length; i++) {
+                activeSlideIndex = i; renderAll();
+                await new Promise(r => setTimeout(r, 300));
+                const canvas = await html2canvas(document.getElementById('canvasStage'), { scale: 2, useCORS: true, allowTaint: true });
+                zip.file(`0${i+1}_Slide_${i+1}_Carrusel.png`, canvas.toDataURL('image/png').replace(/^data:image\/png;base64,/, ""), { base64: true });
+            }
+            activeSlideIndex = orig; renderAll();
+            zip.generateAsync({ type: "blob" }).then(content => {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(content);
+                link.download = "Carrusel_Completo_Escuela_Artes.zip";
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
