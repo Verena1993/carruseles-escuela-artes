@@ -741,8 +741,8 @@
       state.slides = [
         createSlide('portada-blanca', { coverTitle: 'Taller Luciérnaga', showLuciernaga: true }),
         createSlide('interior-rasgado', { photoCount: 1, showLuciernaga: true }),
-        createSlide('interior-dividida', { photoCount: 2, showLuciernaga: true }),
-        createSlide('interior-marco', { photoCount: 2, showLuciernaga: true }),
+        createSlide('interior-dividida', { photoCount: 1, showLuciernaga: true }),
+        createSlide('interior-marco', { photoCount: 1, showLuciernaga: true }),
         createSlide('interior-pincelada', { photoCount: 1, showLuciernaga: true })
       ];
       state.currentIndex = 0;
@@ -2101,73 +2101,90 @@
       showToast(`Procesando ${files.length} fotos...`);
 
       const images = await Promise.all(files.map(readImageFile));
-      let imgCursor = 0;
 
+      // 1. Llenar primero los 6 espacios de la Portada si está marcado
       if (fillCoverFirst) {
         const coverSlide = state.slides.find(s => s.template.startsWith('portada'));
         if (coverSlide) {
-          for (let k = 0; k < coverSlide.slots.length && imgCursor < images.length; k++) {
+          let coverCursor = 0;
+          for (let k = 0; k < coverSlide.slots.length && coverCursor < images.length; k++) {
             if (!coverSlide.slots[k].image) {
-              coverSlide.slots[k] = { image: images[imgCursor++], zoom: 1, x: 0, y: 0, brightness: 100 };
+              coverSlide.slots[k] = { image: images[coverCursor++], zoom: 1, x: 0, y: 0, brightness: 100 };
             }
           }
         }
       }
-      imgCursor = 0;
 
-      for (let s = 0; s < state.slides.length && imgCursor < images.length; s++) {
-        const slide = state.slides[s];
-        if (slide.template.startsWith('portada')) continue;
-        for (let k = 0; k < slide.slots.length && imgCursor < images.length; k++) {
-          if (!slide.slots[k].image) {
-            slide.slots[k] = { image: images[imgCursor++], zoom: 1, x: 0, y: 0, brightness: 100 };
+      // 2. Armar los grupos de fotos para las slides interiores (empezando desde la foto 1)
+      const interiorGroups = [];
+
+      if (mode === 'always-double') {
+        for (let i = 0; i < images.length; i += 2) {
+          if (i + 1 < images.length) {
+            interiorGroups.push([images[i], images[i + 1]]);
+          } else {
+            interiorGroups.push([images[i]]);
+          }
+        }
+      } else if (mode === 'always-single') {
+        for (let i = 0; i < images.length; i++) {
+          interiorGroups.push([images[i]]);
+        }
+      } else {
+        // Modo automático: prioriza verticales individuales y junta TODAS las horizontales de a pares
+        const verticals = [];
+        const horizontals = [];
+
+        images.forEach(img => {
+          if (img.width > img.height * 1.05) {
+            horizontals.push(img);
+          } else {
+            verticals.push(img);
+          }
+        });
+
+        verticals.forEach(img => interiorGroups.push([img]));
+
+        for (let i = 0; i < horizontals.length; i += 2) {
+          if (i + 1 < horizontals.length) {
+            interiorGroups.push([horizontals[i], horizontals[i + 1]]);
+          } else {
+            interiorGroups.push([horizontals[i]]);
           }
         }
       }
 
+      // 3. Asignar los grupos primero a las slides interiores vacías que ya existen
+      let groupCursor = 0;
+      for (let s = 0; s < state.slides.length && groupCursor < interiorGroups.length; s++) {
+        const slide = state.slides[s];
+        if (slide.template.startsWith('portada')) continue;
+        if (slide.slots.some(sl => sl.image)) continue;
+
+        const grp = interiorGroups[groupCursor++];
+        slide.photoCount = grp.length;
+        slide.slots = grp.map(img => ({ image: img, zoom: 1, x: 0, y: 0, brightness: 100 }));
+      }
+
+      // 4. Crear slides nuevas en ronda (1->2->3->4) para los grupos restantes
       const refSlide = state.slides[state.slides.length - 1] || state.slides[0];
       const keepLuciernaga = refSlide ? refSlide.showLuciernaga : true;
 
-      while (imgCursor < images.length) {
+      while (groupCursor < interiorGroups.length) {
         const nextTpl = getNextRoundInteriorTemplate(state.slides);
-        const curImg = images[imgCursor];
-        const isLandscape = curImg.width > curImg.height * 1.05;
-
-        let pairTwoPhotos = false;
-        if (mode === 'always-double') {
-          pairTwoPhotos = (imgCursor + 1 < images.length);
-        } else if (mode === 'auto-orientation') {
-          if (isLandscape && imgCursor + 1 < images.length) {
-            const nextImg = images[imgCursor + 1];
-            const nextIsLandscape = nextImg.width > nextImg.height * 1.05;
-            if (nextIsLandscape) pairTwoPhotos = true;
-          }
-        }
-
-        if (pairTwoPhotos) {
-          const newSlide = createSlide(nextTpl, {
-            photoCount: 2,
-            showLuciernaga: keepLuciernaga
-          });
-          newSlide.slots[0] = { image: images[imgCursor++], zoom: 1, x: 0, y: 0, brightness: 100 };
-          newSlide.slots[1] = { image: images[imgCursor++], zoom: 1, x: 0, y: 0, brightness: 100 };
-          state.slides.push(newSlide);
-        } else {
-          const newSlide = createSlide(nextTpl, {
-            photoCount: 1,
-            showLuciernaga: keepLuciernaga
-          });
-          newSlide.slots[0] = { image: images[imgCursor++], zoom: 1, x: 0, y: 0, brightness: 100 };
-          state.slides.push(newSlide);
-        }
+        const grp = interiorGroups[groupCursor++];
+        const newSlide = createSlide(nextTpl, {
+          photoCount: grp.length,
+          showLuciernaga: keepLuciernaga
+        });
+        newSlide.slots = grp.map(img => ({ image: img, zoom: 1, x: 0, y: 0, brightness: 100 }));
+        state.slides.push(newSlide);
       }
 
       event.target.value = '';
       renderAll();
-      showToast(`¡Listo! Se acomodaron ${images.length} fotos en ${state.slides.length} slides en ronda.`);
+      showToast(`¡Listo! Verticales a pantalla completa y horizontales emparejadas en ${state.slides.length} slides.`);
     }
-
-    function clearActiveSlotPhoto() {
       const slide = state.slides[state.currentIndex];
       slide.slots[state.activeSlotIndex] = createPhotoSlot();
       syncInspectorUI();
