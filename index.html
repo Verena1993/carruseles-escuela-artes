@@ -1004,13 +1004,9 @@
 
     /**
 - CALCO VECTORIAL EXACTO DEL LETTERING MANUSCRITO "Tu próximo nivel"
-- Fiel a "Escuela de Artes 2026 (7).png" y "Escuela de Artes 2026 (8).png"
-- (T gruesa redondeada, u en copa, p con ascendente y bucle abierto, r corta, ó con tilde oblicua,
--  x cruzada redondeada, i con punto circular, m de dos arcos, o ovalada, n, i, v, e, l alta)
      */
     function drawTuProximoNivelLettering(ctx, boxX, boxY, boxW, boxH, color) {
       ctx.save();
-      // Espacio de diseño normalizado 260 x 260
       ctx.translate(boxX, boxY);
       ctx.scale(boxW / 260, boxH / 260);
 
@@ -1021,15 +1017,13 @@
 
       // --- LÍNEA 1: "Tu" ---
       ctx.lineWidth = 10.5;
-      // Letra 'T'
       ctx.beginPath();
       ctx.moveTo(28, 48);
-      ctx.quadraticCurveTo(46, 46, 62, 47.5); // barra superior ligeramente arqueada
+      ctx.quadraticCurveTo(46, 46, 62, 47.5);
       ctx.moveTo(44.5, 48);
-      ctx.quadraticCurveTo(44, 68, 45.5, 86); // palo vertical
+      ctx.quadraticCurveTo(44, 68, 45.5, 86);
       ctx.stroke();
 
-      // Letra 'u'
       ctx.lineWidth = 9.5;
       ctx.beginPath();
       ctx.moveTo(74, 61);
@@ -1040,16 +1034,14 @@
 
       // --- LÍNEA 2: "próximo" ---
       ctx.lineWidth = 9.2;
-      // Letra 'p'
       ctx.beginPath();
       ctx.moveTo(31, 117);
-      ctx.lineTo(31, 162); // descendente
+      ctx.lineTo(31, 162);
       ctx.moveTo(31, 123);
       ctx.bezierCurveTo(35, 114, 52, 114, 52.5, 127);
       ctx.bezierCurveTo(53, 139, 36, 141, 31.5, 136);
       ctx.stroke();
 
-      // Letra 'r'
       ctx.beginPath();
       ctx.moveTo(65, 118);
       ctx.lineTo(65, 139);
@@ -1057,18 +1049,15 @@
       ctx.quadraticCurveTo(69, 116, 78, 118);
       ctx.stroke();
 
-      // Letra 'ó' (óvalo + tilde oblicua)
       ctx.beginPath();
       ctx.ellipse(96.5, 128.5, 9.5, 10.5, -0.1, 0, Math.PI * 2);
       ctx.stroke();
-      // Tilde de la 'ó'
       ctx.lineWidth = 7.8;
       ctx.beginPath();
       ctx.moveTo(95, 110);
       ctx.lineTo(102, 102.5);
       ctx.stroke();
 
-      // Letra 'x'
       ctx.lineWidth = 9.2;
       ctx.beginPath();
       ctx.moveTo(116, 118.5);
@@ -1077,7 +1066,6 @@
       ctx.quadraticCurveTo(124, 128.5, 115.5, 138.5);
       ctx.stroke();
 
-      // Letra 'i' + punto
       ctx.beginPath();
       ctx.moveTo(145.5, 119.5);
       ctx.lineTo(146, 138.5);
@@ -1086,7 +1074,6 @@
       ctx.arc(145.5, 106.5, 4.6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Letra 'm' (dos arcos orgánicos)
       ctx.beginPath();
       ctx.moveTo(160.5, 138.5);
       ctx.lineTo(160.5, 121);
@@ -1097,14 +1084,12 @@
       ctx.lineTo(192, 138.5);
       ctx.stroke();
 
-      // Letra 'o' final
       ctx.beginPath();
       ctx.ellipse(213.5, 128.5, 9.8, 10.5, 0.1, 0, Math.PI * 2);
       ctx.stroke();
 
       // --- LÍNEA 3: "nivel" ---
       ctx.lineWidth = 9.2;
-      // Letra 'n'
       ctx.beginPath();
       ctx.moveTo(31, 191);
       ctx.lineTo(31, 172);
@@ -1112,7 +1097,6 @@
       ctx.lineTo(49, 191);
       ctx.stroke();
 
-      // Letra 'i' + punto
       ctx.beginPath();
       ctx.moveTo(62.5, 172.5);
       ctx.lineTo(63, 191);
@@ -1121,14 +1105,12 @@
       ctx.arc(62.5, 159.5, 4.6, 0, Math.PI * 2);
       ctx.fill();
 
-      // Letra 'v'
       ctx.beginPath();
       ctx.moveTo(75.5, 171.5);
       ctx.quadraticCurveTo(80.5, 184, 85, 191);
       ctx.quadraticCurveTo(90, 183, 94.5, 171.5);
       ctx.stroke();
 
-      // Letra 'e'
       ctx.beginPath();
       ctx.moveTo(106.5, 181);
       ctx.lineTo(123.5, 180.5);
@@ -1136,7 +1118,6 @@
       ctx.bezierCurveTo(105, 191.5, 118, 193, 123.5, 189);
       ctx.stroke();
 
-      // Letra 'l' alta
       ctx.beginPath();
       ctx.moveTo(137.5, 156);
       ctx.quadraticCurveTo(137, 176, 138, 191);
@@ -1172,19 +1153,16 @@
 
     /**
 - 2. INTERIOR 1 (PASO 1 DE RONDA): BARRA BICOLOR + PAPEL ACUARELA RASGADO REALISTA
-- Fiel a "Escuela de Artes 2026 (11).jpg" y "Escuela de Artes 2026 (2).png"
      */
     function renderInteriorRasgado(ctx, slide, isInteractivePreview) {
       drawInteriorBasePhotos(ctx, slide, isInteractivePreview);
 
-      // Barra superior dividida al medio: izquierda verde petróleo (#008A84), derecha naranja (#EE6B18)
       const barH = 28;
       ctx.fillStyle = COLORS.teal;
       ctx.fillRect(0, 0, CANVAS_W / 2, barH);
       ctx.fillStyle = COLORS.orange;
       ctx.fillRect(CANVAS_W / 2, 0, CANVAS_W / 2, barH);
 
-      // Franja inferior de papel acuarela rasgado
       if (customAssets.paper) {
         ctx.save();
         ctx.shadowColor = 'rgba(0,0,0,0.38)';
@@ -1202,11 +1180,6 @@
       drawFooterLogos(ctx, slide, false);
     }
 
-    /**
-- GENERADOR DETERMINÍSTICO DEL PAPEL ACUARELA RASGADO INFERIOR
-- Replica el corte irregular anguloso (no onda senoidal), los pliegues levantados con sombra,
-- el borde de fibra blanca deshilachada y la textura granulada de papel grueso de tu diseño.
-     */
     function buildTornPaperTextureCanvas() {
       const off = document.createElement('canvas');
       off.width = CANVAS_W;
@@ -1219,22 +1192,21 @@
         return seed / 4294967296;
       };
 
-      // Puntos clave del perfil rasgado irregular (inspirados en Escuela de Artes 2026 (11).jpg y (2).png)
       const keyPoints = [
         [0, 1252],
         [45, 1246],
         [98, 1261],
         [152, 1254],
         [205, 1266],
-        [268, 1244], // pico levantado izq-centro
+        [268, 1244],
         [318, 1252],
-        [375, 1236], // cresta alta
+        [375, 1236],
         [428, 1247],
         [485, 1243],
-        [538, 1257], // valle central
+        [538, 1257],
         [596, 1251],
-        [655, 1238], // cresta derecha
-        [715, 1226], // pico pronunciado derecha
+        [655, 1238],
+        [715, 1226],
         [768, 1245],
         [824, 1252],
         [882, 1239],
@@ -1243,7 +1215,6 @@
         [1080, 1258]
       ];
 
-      // Subdividir cada tramo con micro-dentado orgánico de fibra de papel
       const tornEdge = [];
       for (let i = 0; i < keyPoints.length - 1; i++) {
         const [x1, y1] = keyPoints[i];
@@ -1259,7 +1230,6 @@
       }
       tornEdge.push([CANVAS_W, 1258]);
 
-      // 1. Sombra proyectada del papel sobre la foto
       pctx.save();
       pctx.shadowColor = 'rgba(15, 23, 42, 0.42)';
       pctx.shadowBlur = 20;
@@ -1273,7 +1243,6 @@
       pctx.fill();
       pctx.restore();
 
-      // 2. Recortar el interior del papel para aplicar relieve y grano de papel acuarela
       pctx.save();
       pctx.beginPath();
       pctx.moveTo(0, CANVAS_H);
@@ -1282,7 +1251,6 @@
       pctx.closePath();
       pctx.clip();
 
-      // Base de papel blanco roto cálido
       const baseGrad = pctx.createLinearGradient(0, 1225, 0, CANVAS_H);
       baseGrad.addColorStop(0, '#FAFAF8');
       baseGrad.addColorStop(0.18, '#F2F2F0');
@@ -1290,7 +1258,6 @@
       pctx.fillStyle = baseGrad;
       pctx.fillRect(0, 1215, CANVAS_W, 230);
 
-      // Solapas y dobleces de desgarro (borde interno de 14px donde se ve el espesor del papel arrancado)
       pctx.fillStyle = 'rgba(203, 213, 225, 0.55)';
       pctx.beginPath();
       tornEdge.forEach(([px, py], idx) => {
@@ -1305,7 +1272,6 @@
       pctx.closePath();
       pctx.fill();
 
-      // Sombra interna debajo de los pliegues levantados
       pctx.strokeStyle = 'rgba(100, 116, 139, 0.35)';
       pctx.lineWidth = 3;
       pctx.beginPath();
@@ -1316,7 +1282,6 @@
       });
       pctx.stroke();
 
-      // Textura prensada en frío (cold-press watercolor grain)
       for (let y = 1225; y < CANVAS_H; y += 4) {
         for (let x = 0; x < CANVAS_W; x += 4) {
           const n = rand();
@@ -1332,7 +1297,6 @@
 
       pctx.restore();
 
-      // 3. Filo blanco brillante del desgarro superior y pelitos de fibra
       pctx.save();
       pctx.strokeStyle = '#FFFFFF';
       pctx.lineWidth = 2.6;
@@ -1343,7 +1307,6 @@
       });
       pctx.stroke();
 
-      // Micro-fibras de papel en el borde superior
       pctx.strokeStyle = 'rgba(255,255,255,0.85)';
       pctx.lineWidth = 1.1;
       for (let i = 2; i < tornEdge.length - 2; i += 3) {
@@ -1384,7 +1347,6 @@
       const leftLineEnd = CANVAS_W / 2 - textW / 2 - lineGap;
       const rightLineStart = CANVAS_W / 2 + textW / 2 + lineGap;
 
-      // Líneas bicolor a los costados como en "Escuela de Artes 2026 (10).jpg"
       ctx.lineWidth = 5;
       ctx.strokeStyle = COLORS.teal;
       ctx.beginPath();
@@ -1424,7 +1386,6 @@
 
     /**
 - 5. INTERIOR 4 (PASO 4 DE RONDA): PINCELADAS ESTÉTICAS DE CERDAS SECAS BICOLOR
-- Fiel a "Escuela de Artes 2026 (7).jpg" y "Escuela de Artes 2026 (5).png"
      */
     function renderInteriorPincelada(ctx, slide, isInteractivePreview) {
       drawInteriorBasePhotos(ctx, slide, isInteractivePreview);
@@ -1443,11 +1404,6 @@
       drawFooterLogos(ctx, slide, true);
     }
 
-    /**
-- GENERADOR ESTÉTICO DE PINCELADAS SECAS BICOLOR (ACRYLIC DRY-BRUSH)
-- Trazo diagonal ancho verde petróleo (#2F7F7D) arriba + trazo paralelo naranja terracota (#E36535)
-- debajo, con bordes finamente estriados, puntas de cerdas secas y sangrado elegante en la esquina sup. derecha.
-     */
     function buildDryBrushTextureCanvas() {
       const off = document.createElement('canvas');
       off.width = CANVAS_W;
@@ -1468,15 +1424,13 @@
         const halfL = length / 2;
         const halfW = width / 2;
 
-        // 1. Cuerpo principal de acrílico con bandas longitudinales de brocha plana
         const bandCount = 24;
         for (let b = 0; b < bandCount; b++) {
-          const fracY = (b / (bandCount - 1)) * 2 - 1; // -1 a 1
+          const fracY = (b / (bandCount - 1)) * 2 - 1;
           const edgeDist = Math.abs(fracY);
           const yPos = fracY * halfW * 0.88;
           const bandThick = (width / bandCount) * (1.1 + rand() * 0.55);
 
-          // Punta izquierda redondeada/deshilachada, punta derecha sangrando fuera del borde
           const leftMargin = (edgeDist * edgeDist) * 52 + rand() * 36;
           const rightMargin = (edgeDist * edgeDist) * 28 + rand() * 24;
           const x1 = -halfL + leftMargin;
@@ -1504,7 +1458,6 @@
           bctx.fill();
         }
 
-        // 2. Cientos de cerdas finas de brocha plana (crean las estrías blancas características del pincel seco)
         const bristleTotal = 420;
         for (let i = 0; i < bristleTotal; i++) {
           const normY = (rand() * 2 - 1);
@@ -1529,7 +1482,6 @@
             const cxPos = x1 + (x2 - x1) * t;
             const cyPos = py + Math.sin(t * 6 + i * 0.2) * 0.9;
 
-            // Efecto de cerda seca interrumpida cerca de bordes y puntas
             const nearTip = t < 0.22 || t > 0.82;
             if ((edgeDist > 0.68 || nearTip) && rand() < 0.36) {
               bctx.moveTo(cxPos, cyPos);
@@ -1540,7 +1492,6 @@
           bctx.stroke();
         }
 
-        // 3. Surcos limpios entre mechones de cerdas (destination-out) para que deje ver la foto detrás
         bctx.globalCompositeOperation = 'destination-out';
         for (let g = 0; g < 95; g++) {
           const gy = (rand() * 2 - 1) * halfW * 0.96;
@@ -1558,7 +1509,6 @@
         bctx.restore();
       }
 
-      // Pincelada superior izquierda: Verde Petróleo (#2F7F7D)
       paintArtisticDryBrush({
         cx: 912,
         cy: 76,
@@ -1569,7 +1519,6 @@
         highlightHex: '#3B9491'
       });
 
-      // Pincelada inferior derecha: Naranja Terracota (#E36535) paralela y levemente superpuesta
       paintArtisticDryBrush({
         cx: 978,
         cy: 136,
@@ -1599,15 +1548,12 @@
 
       const footerCenterY = CANVAS_H - 82;
 
-      // 1. IZQUIERDA: Logo Escuela de Artes, Idiomas y Oficios
       drawEscuelaLogo(ctx, 102, footerCenterY, slide.escuelaLogoMode);
 
-      // 2. CENTRO (OPCIONAL): Logo circular Taller Luciérnaga
       if (slide.showLuciernaga) {
         drawLuciernagaBadge(ctx, CANVAS_W / 2 + 28, footerCenterY, 44);
       }
 
-      // 3. DERECHA: Logo Oficial Comuna de Humberto 1°
       drawComunaLogo(ctx, CANVAS_W - 318, footerCenterY, slide.comunaLogoMode);
 
       ctx.restore();
@@ -1628,7 +1574,6 @@
       const isAllWhite = mode === 'all-white';
       const textColor = (mode === 'color-dark') ? COLORS.darkText : '#FFFFFF';
 
-      // Triángulo amarillo
       ctx.save();
       ctx.translate(x + 22, centerY + 2);
       ctx.fillStyle = isAllWhite ? '#FFFFFF' : COLORS.yellow;
@@ -1640,7 +1585,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Rectángulo verde petróleo inclinado
       ctx.save();
       ctx.translate(x + 48, centerY - 2);
       ctx.rotate(0.28);
@@ -1653,7 +1597,6 @@
       if (isAllWhite) ctx.strokeRect(-15, -32, 30, 64);
       ctx.restore();
 
-      // Círculo naranja superpuesto
       ctx.save();
       ctx.translate(x + 74, centerY + 10);
       ctx.fillStyle = isAllWhite ? '#FFFFFF' : COLORS.orange;
@@ -1667,7 +1610,6 @@
       }
       ctx.restore();
 
-      // Texto 3 líneas
       ctx.fillStyle = textColor;
       ctx.font = '600 17px "Montserrat", sans-serif';
       ctx.textAlign = 'left';
@@ -1700,7 +1642,6 @@
       ctx.fill();
       ctx.clip();
 
-      // Haz de luz rosado claro
       ctx.fillStyle = '#F797B8';
       ctx.beginPath();
       ctx.moveTo(-4, 4);
@@ -1709,7 +1650,6 @@
       ctx.closePath();
       ctx.fill();
 
-      // Cuerpo luminoso
       ctx.save();
       ctx.rotate(0.22);
       ctx.fillStyle = '#F59E0B';
@@ -1722,7 +1662,6 @@
       ctx.arc(3, 8, 12, -Math.PI / 2, Math.PI / 2);
       ctx.fill();
 
-      // Alas celestes
       ctx.fillStyle = 'rgba(96, 165, 250, 0.85)';
       ctx.beginPath();
       ctx.ellipse(-11, 0, 14, 7, -0.35, 0, Math.PI * 2);
@@ -1731,7 +1670,6 @@
       ctx.ellipse(11, 0, 14, 7, 0.35, 0, Math.PI * 2);
       ctx.fill();
 
-      // Cabeza y antenas
       ctx.fillStyle = '#334155';
       ctx.beginPath();
       ctx.arc(0, -12, 8, 0, Math.PI * 2);
@@ -1750,13 +1688,6 @@
       ctx.restore();
     }
 
-    /**
-- CALCO VECTORIAL EXACTO DEL LOGO OFICIAL DE LA COMUNA DE HUMBERTO 1°
-- Fiel a "Escuela de Artes 2026.png" y "logo_comuna_humberto_blanco_transparente.png":
-- - Banderín rectangular con corte diagonal ascendente solo desde el centro hasta la esquina inferior derecha.
-- - Monograma H1 donde el asta derecha de la H forma el cuerpo del 1 con bandera superior oblicua.
-- - Tipografía geométrica limpia "COMUNA DE" / "HUMBERTO 1°" con el 1° sin serifa inferior.
-     */
     function drawComunaLogo(ctx, x, centerY, mode) {
       if (customAssets.comuna) {
         ctx.save();
@@ -1774,7 +1705,6 @@
       const monogramColor = isWhite ? '#231F20' : '#FFFFFF';
       const textColor = isWhite ? '#FFFFFF' : '#33302E';
 
-      // Escudo/Banderín izquierdo (52 x 58 px)
       const bw = 52;
       const bh = 58;
       const bx = x;
@@ -1784,25 +1714,20 @@
       ctx.beginPath();
       ctx.moveTo(bx, by);
       ctx.lineTo(bx + bw, by);
-      ctx.lineTo(bx + bw, by + bh - 8.5); // corte diagonal ascendente en la mitad derecha
+      ctx.lineTo(bx + bw, by + bh - 8.5);
       ctx.lineTo(bx + bw * 0.44, by + bh);
       ctx.lineTo(bx, by + bh);
       ctx.closePath();
       ctx.fill();
 
-      // Monograma H1 fusionado (trazado geométrico idéntico al original)
       ctx.fillStyle = monogramColor;
       const mx = bx + 9.5;
       const my = by + 10.5;
       const mh = 34.5;
 
-      // Asta izquierda de la H
       ctx.fillRect(mx, my, 4.4, mh);
-      // Travesaño horizontal de la H
       ctx.fillRect(mx, my + 15.2, 22.5, 4.2);
-      // Asta derecha de la H + número 1 integrado
       ctx.fillRect(mx + 18.8, my, 4.4, mh);
-      // Flag superior inclinado del 1 + asta vertical del 1
       ctx.beginPath();
       ctx.moveTo(mx + 23.2, my + 4.8);
       ctx.lineTo(mx + 31.8, my);
@@ -1813,29 +1738,24 @@
       ctx.closePath();
       ctx.fill();
 
-      // Textos a la derecha del banderín
       const tx = bx + bw + 12;
       ctx.fillStyle = textColor;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'alphabetic';
 
-      // Línea superior: "COMUNA DE"
       ctx.font = '600 13.8px "Montserrat", sans-serif';
       ctx.fillText('COMUNA DE', tx, centerY - 4);
 
-      // Línea inferior: "HUMBERTO " + "1" recto + "°"
       ctx.font = '700 22.5px "Montserrat", sans-serif';
       const humbertoText = 'HUMBERTO ';
       ctx.fillText(humbertoText, tx, centerY + 18.5);
 
       const humW = ctx.measureText(humbertoText).width;
-      // Número "1" de palo recto (como en el logo oficial)
       const oneX = tx + humW + 2;
       const oneTop = centerY + 2.2;
       const oneH = 16.3;
       ctx.fillRect(oneX, oneTop, 3.2, oneH);
 
-      // Símbolo de grado "°"
       ctx.beginPath();
       ctx.arc(oneX + 9.5, oneTop + 3.2, 3.1, 0, Math.PI * 2);
       ctx.lineWidth = 1.9;
@@ -1954,7 +1874,6 @@
         refreshActiveViews();
       }, { passive: false });
 
-      // Soporte táctil
       canvas.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1) return;
         const slide = state.slides[state.currentIndex];
@@ -1999,7 +1918,6 @@
         }
       });
 
-      // Drag & Drop directo sobre el canvas
       canvas.addEventListener('dragover', (e) => {
         e.preventDefault();
         canvas.classList.add('ring-4', 'ring-[#008A84]');
@@ -2185,6 +2103,8 @@
       renderAll();
       showToast(`¡Listo! Verticales a pantalla completa y horizontales emparejadas en ${state.slides.length} slides.`);
     }
+
+    function clearActiveSlotPhoto() {
       const slide = state.slides[state.currentIndex];
       slide.slots[state.activeSlotIndex] = createPhotoSlot();
       syncInspectorUI();
